@@ -26,9 +26,12 @@
     --wrap: 1170px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  @media (max-width: 760px) { html { scroll-padding-top: 88px; } }
   body { margin: 0; font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; color: var(--ink); background: #fff; line-height: 1.9; font-size: 15px; -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3, h4, .catch { word-break: auto-phrase; text-wrap: pretty; }
+  p { text-wrap: pretty; }
   a { color: var(--blue); }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
   .en { font-family: "Roboto", sans-serif; font-weight: 700; color: var(--blue); font-size: 53px; line-height: 1; margin: 0 0 16px; letter-spacing: -.005em; }
@@ -49,6 +52,9 @@
   .hd nav a { color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
   .hd nav a:hover { opacity: .75; }
   .hd nav .btn { padding: 6px 20px; font-size: 14px; }
+
+  .hd .spnav { display: none; }
+  a[href^="tel:"] { white-space: nowrap; }
 
   /* hero */
   .hero { position: relative; background: var(--hero); overflow: hidden; min-height: 620px; display: flex; align-items: center; }
@@ -112,21 +118,29 @@
   .rec-grid .sub { color: var(--blue); font-weight: 700; font-size: 14px; margin: 0 0 20px; }
   .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .list li { background: #fff; border-radius: 8px; }
-  .list a, .list span { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14px; line-height: 1.6; }
+  .jobs { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .jobs li { padding: 14px 0 14px 18px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--navy); position: relative; line-height: 1.6; }
+  .jobs .nw { display: inline-block; }
+  .jobs li::before { content: ""; position: absolute; left: 2px; top: 1.45em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14px; line-height: 1.6; }
   .list a::after { content: "›"; color: var(--blue); font-size: 22px; line-height: 1; }
   .list a:hover { color: var(--blue); }
-  .note-small { font-size: 13px; margin: 14px 0 0; }
+  .list .src { display: inline-block; margin-right: 8px; font-size: 11px; font-weight: 700; color: var(--blue); border: 1px solid var(--blue); border-radius: 4px; padding: 0 6px; line-height: 1.6; vertical-align: 1px; }
+  .note-small { font-size: 13px; margin: 16px 0 0; }
 
   /* contact */
+  .stop { background: var(--pale); border-left: 4px solid var(--blue); border-radius: 6px; padding: 16px 20px; margin: 0 0 24px; font-weight: 700; color: var(--navy); }
   .cta { display: grid; grid-template-columns: repeat(3, 1fr); }
   .cta > div { padding: 8px 44px; border-left: 1px dashed var(--blue); }
   .cta > div:first-child { border-left: 0; padding-left: 0; }
   .cta > div:last-child { padding-right: 0; }
   .cta h3 { color: var(--blue); font-size: 19px; margin: 0 0 18px; }
   .cta p { margin: 0; font-size: 14px; }
-  .tel-box { margin-top: 56px; background: var(--navy); color: #fff; border-radius: 16px; padding: 40px 48px; display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; }
+  .tel-box { margin: 0 0 56px; background: var(--navy); color: #fff; border-radius: 16px; padding: 40px 48px; display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; }
   .tel-box .label { font-weight: 700; margin: 0 0 4px; }
-  .tel-box .tel { font-family: "Roboto", sans-serif; font-weight: 700; font-size: 44px; color: #fff; text-decoration: none; letter-spacing: .02em; line-height: 1.2; }
+  .tel-box .tel { display: inline-flex; align-items: center; gap: 12px; font-family: "Roboto", sans-serif; font-weight: 700; font-size: 44px; color: #fff; text-decoration: none; letter-spacing: .02em; line-height: 1.2; }
+  .tel-box .tel svg { width: 34px; height: 34px; flex: none; }
+  .tel-box .tel:hover { opacity: .85; }
   .tel-box .small { font-size: 13px; opacity: .85; margin: 6px 0 0; }
   .sns { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -138,7 +152,7 @@
   .ft nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .ft nav a { color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
   .ft .bottom { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; font-size: 12px; }
-  .ft .tmp { opacity: .75; margin: 0; max-width: 720px; }
+  .ft .tmp { opacity: .9; margin: 0; max-width: 720px; }
   .ft .copy { font-weight: 700; margin: 0; }
 
   @media (max-width: 1100px) {
@@ -156,8 +170,12 @@
     .en-sub { font-size: 13px; margin-bottom: 28px; }
     .hd .wrap { height: 52px; padding: 0 16px; }
     .hd .logo img { height: 24px; }
-    .hd nav a:not(.btn) { display: none; }
+    .hd .wrap nav a:not(.btn) { display: none; }
     .hd nav .btn { padding: 4px 14px; font-size: 13px; }
+    .hd .spnav { display: flex; justify-content: space-around; background: #fff; border-bottom: 1px solid var(--line); }
+    .hd .spnav a { flex: 1; line-height: 1.4; text-align: center; padding: 10px 0; font-family: "Roboto", sans-serif; font-weight: 700; font-size: 13px; color: var(--blue); text-decoration: none; }
+    .hd .spnav a + a { border-left: 1px solid var(--line); }
+    br.pc { display: none; }
     .hero { display: block; min-height: 0; }
     .hero .pic { display: none; }
     .hero .wrap { padding-top: 28px; }
@@ -181,9 +199,9 @@
     .product h4 { font-size: 21px; }
     .profile > div { grid-template-columns: 84px 1fr; padding: 16px 0; }
     .side h3 { font-size: 24px; }
-    .logos { gap: 8px; }
+    .logos { gap: 8px; grid-template-columns: repeat(2, 1fr); }
     .logos li { height: 52px; padding: 8px; }
-    .logos li img { max-height: 20px; }
+    .logos li img { max-height: 24px; }
     .logos li img.tall { max-height: 36px; }
     .logos.awards li img { max-height: 40px; }
     .recruit-lead { font-size: 21px; }
@@ -193,10 +211,11 @@
     .cta > div { padding: 0 0 28px; border-left: 0; border-bottom: 1px dashed var(--blue); }
     .cta > div:last-child { border-bottom: 0; padding-bottom: 0; }
     .cta h3 { font-size: 17px; margin-bottom: 10px; }
-    .tel-box { grid-template-columns: 1fr; padding: 28px 22px; margin-top: 36px; }
-    .tel-box .tel { font-size: 34px; }
+    .tel-box { grid-template-columns: 1fr; padding: 28px 22px; margin-bottom: 36px; }
+    .tel-box .tel { font-size: 28px; background: #fff; color: var(--navy); border-radius: 999px; padding: 10px 22px; width: 100%; justify-content: center; }
+    .tel-box .tel svg { width: 26px; height: 26px; }
     .ft .top img { height: 30px; }
-    .ft nav { gap: 6px 20px; }
+    .ft nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 28px; }
   }
   @media (max-width: 400px) {
     .scenes { grid-template-columns: 1fr; }
@@ -218,6 +237,11 @@
       <a class="btn ghost" href="#contact">Contact</a>
     </nav>
   </div>
+  <nav class="spnav" aria-label="ページ内（スマホ）">
+    <a href="#technology">Technology</a>
+    <a href="#company">Company</a>
+    <a href="#recruit">Recruit</a>
+  </nav>
 </header>
 
 <main>
@@ -226,8 +250,8 @@
   <img class="pic" src="assets/img/top_main.webp" alt="Sinumyのハンズフリー認証技術が活用されるまちのイラスト" width="1440" height="674" fetchpriority="high">
   <div class="wrap">
     <h1>世界初の<br>瞬間ハンズフリー認証。<br>Bluetoothで、<br>認証を「意識しない」世界へ。</h1>
-    <p>立ち止まる必要も、スマホを取り出す必要もありません。<br>Sinumyは、国際特許技術により<br>「誤差数cmの高速高精度な位置測定」と<br>「決済水準の堅牢なセキュリティ」を同時に実現しました。</p>
-    <p>いつものスマートフォンが、最強の鍵になる。<br>あらゆる体験をシームレスに。次世代認証のスタンダードです。</p>
+    <p>立ち止まる必要も、スマホを取り出す必要もありません。<br>Sinumyは、国際特許技術により<br class="pc">「誤差数cmの高速高精度な位置測定」と<br class="pc">「決済水準の堅牢なセキュリティ」を同時に実現しました。</p>
+    <p>いつものスマートフォンが、最強の鍵になる。<br class="pc">あらゆる体験をシームレスに。次世代認証のスタンダードです。</p>
   </div>
   <img class="sp-pic" src="assets/img/top_main_sp.webp" alt="" width="900" height="1008">
 </section>
@@ -244,10 +268,10 @@
       <div>
         <h2>世界初の 「ヒト版ETC」 を実現</h2>
         <p class="catch">「センチメートル級の測位」と「堅牢なセキュリティ」の融合</p>
-        <p>ETCの登場により、車は止まることなくゲートを<br>通過できるようになりました。<br>私たちはこの「ノンストップの認証体験」を、<br>スマートフォンを持つすべての人へ提供します。</p>
-        <p>しかし、これを「人」で実現するには、<br>車とは異なる高い技術的ハードルが存在します。<br>車線に沿って一定の距離を空けて走る自動車とは異なり、<br>人は互いの距離が非常に近い「密集」した状態で不規則に動くからです。</p>
-        <p>Sinumyは、独自の位置測定アルゴリズムによってこの課題を解決しました。<br>人混みの中であっても、スリープ状態のスマートフォンの位置を<br>「誤差数cm」の精度で特定。<br>隣にいる誰かではなく、「あなた」だけを正確に認識し、<br>安全な認証を行います。<br>また、車のような専用の車載器がなくとも、<br>決済水準のセキュリティを実現する新技術の開発にも成功しました。</p>
-        <p>端末を取り出す必要も、アプリを操作する必要もない、<br>真のハンズフリー認証を実現します。</p>
+        <p>ETCの登場により、車は止まることなくゲートを<br class="pc">通過できるようになりました。<br class="pc">私たちはこの「ノンストップの認証体験」を、<br class="pc">スマートフォンを持つすべての人へ提供します。</p>
+        <p>しかし、これを「人」で実現するには、<br class="pc">車とは異なる高い技術的ハードルが存在します。<br class="pc">車線に沿って一定の距離を空けて走る自動車とは異なり、<br class="pc">人は互いの距離が非常に近い「密集」した状態で不規則に動くからです。</p>
+        <p>Sinumyは、独自の位置測定アルゴリズムによってこの課題を解決しました。<br class="pc">人混みの中であっても、スリープ状態のスマートフォンの位置を<br class="pc">「誤差数cm」の精度で特定。<br class="pc">隣にいる誰かではなく、「あなた」だけを正確に認識し、<br class="pc">安全な認証を行います。<br class="pc">また、車のような専用の車載器がなくとも、<br class="pc">決済水準のセキュリティを実現する新技術の開発にも成功しました。</p>
+        <p>端末を取り出す必要も、アプリを操作する必要もない、<br class="pc">真のハンズフリー認証を実現します。</p>
       </div>
     </div>
   </div>
@@ -324,32 +348,32 @@
   <div class="wrap">
     <p class="en">Recruit</p>
     <p class="en-sub">採用情報</p>
-    <h2 class="recruit-lead">世界初の"瞬間ハンズフリー認証"を、<br>あなたの仕事で当たり前にする。</h2>
+    <h2 class="recruit-lead">世界初の"瞬間ハンズフリー認証"を、<br class="pc">あなたの仕事で当たり前にする。</h2>
     <div class="recruit-body">
-      <p>SinumyはBluetoothを用いて、認証を「意識しない」体験へアップデートしています。<br>立ち止まる必要も、スマホを取り出す必要も、そんなスムーズさを、現実のプロダクトとして社会に届けています。</p>
-      <p>国際特許技術により、誤差数cmの高速・高精度な位置測定と、決済水準の堅牢なセキュリティを同時に実現。<br>「便利さ」と「安全性」を両立させるのが難しい領域で、私たちは技術で正面から突破してきました。</p>
-      <p>いつものスマートフォンが、最強の鍵になる。<br>店舗・施設・オフィス・さまざまな現場の体験をシームレスに変えていく——。<br>次世代認証のスタンダードを、一緒に作りませんか。</p>
+      <p>SinumyはBluetoothを用いて、認証を「意識しない」体験へアップデートしています。<br class="pc">立ち止まる必要も、スマホを取り出す必要も、そんなスムーズさを、現実のプロダクトとして社会に届けています。</p>
+      <p>国際特許技術により、誤差数cmの高速・高精度な位置測定と、決済水準の堅牢なセキュリティを同時に実現。<br class="pc">「便利さ」と「安全性」を両立させるのが難しい領域で、私たちは技術で正面から突破してきました。</p>
+      <p>いつものスマートフォンが、最強の鍵になる。<br class="pc">店舗・施設・オフィス・さまざまな現場の体験をシームレスに変えていく——。<br class="pc">次世代認証のスタンダードを、一緒に作りませんか。</p>
     </div>
     <div class="rec-grid">
       <div>
         <h3>Job</h3>
         <p class="sub">募集中のポジション</p>
-        <ul class="list">
-          <li><span>ソリューションアーキテクト / プロダクトマネージャー</span></li>
-          <li><span>無線通信エンジニア</span></li>
+        <ul class="jobs">
+          <li><span class="nw">ソリューションアーキテクト</span> / <span class="nw">プロダクトマネージャー</span></li>
+          <li>無線通信エンジニア</li>
         </ul>
-        <p class="note-small">応募フォームは停止中です。ご応募は <a href="tel:0677771875">06-7777-1875</a> までお電話ください。</p>
+        <p class="note-small">現在、採用の応募フォームを停止しています。募集要項のお問い合わせとご応募は、<a href="tel:0677771875">06-7777-1875</a> までお電話ください。</p>
       </div>
       <div>
         <h3>Interview</h3>
         <p class="sub">一緒に働く人を知る</p>
         <ul class="list">
-          <li><a href="https://note.com/sinumy/n/ndf696905404c" target="_blank" rel="noopener">新入社員紹介｜子育て中でも柔軟な働き方で活躍できる職場｜管理部</a></li>
-          <li><a href="https://note.com/sinumy/n/nbdcce6784e94" target="_blank" rel="noopener">新入社員紹介｜ハードウェアを扱う会社だからこそ、ソフトウェアが面白い｜バックエンドエンジニア</a></li>
-          <li><a href="https://note.com/sinumy/n/na1121fb22012" target="_blank" rel="noopener">新入社員紹介｜新しい技術を積極的に取り入れ、実践で活かせる開発環境｜ソフトウェアエンジニア</a></li>
-          <li><a href="https://note.com/sinumy/n/n9502b4b20caa" target="_blank" rel="noopener">新入社員紹介｜ソフトとハードの両輪で進む開発。ベテランエンジニアが惹かれたSinumyの魅力｜CTO補佐</a></li>
-          <li><a href="https://note.com/sinumy/n/n756b31b55f46" target="_blank" rel="noopener">パートナーインタビュー｜ビジョンに共感して関わり続ける理由｜業務委託エンジニア</a></li>
-          <li><a href="https://note.com/sinumy/n/n4ae75c8558b6" target="_blank" rel="noopener">パートナーインタビュー｜ゼロから共に挑む"仲間"として、デザインで支える｜RASA</a></li>
+          <li><a href="https://note.com/sinumy/n/ndf696905404c" target="_blank" rel="noopener noreferrer"><span><span class="src">note</span>新入社員紹介｜子育て中でも柔軟な働き方で活躍できる職場｜管理部</span></a></li>
+          <li><a href="https://note.com/sinumy/n/nbdcce6784e94" target="_blank" rel="noopener noreferrer"><span><span class="src">note</span>新入社員紹介｜ハードウェアを扱う会社だからこそ、ソフトウェアが面白い｜バックエンドエンジニア</span></a></li>
+          <li><a href="https://note.com/sinumy/n/na1121fb22012" target="_blank" rel="noopener noreferrer"><span><span class="src">note</span>新入社員紹介｜新しい技術を積極的に取り入れ、実践で活かせる開発環境｜ソフトウェアエンジニア</span></a></li>
+          <li><a href="https://note.com/sinumy/n/n9502b4b20caa" target="_blank" rel="noopener noreferrer"><span><span class="src">note</span>新入社員紹介｜ソフトとハードの両輪で進む開発。ベテランエンジニアが惹かれたSinumyの魅力｜CTO補佐</span></a></li>
+          <li><a href="https://note.com/sinumy/n/n756b31b55f46" target="_blank" rel="noopener noreferrer"><span><span class="src">note</span>パートナーインタビュー｜ビジョンに共感して関わり続ける理由｜業務委託エンジニア</span></a></li>
+          <li><a href="https://note.com/sinumy/n/n4ae75c8558b6" target="_blank" rel="noopener noreferrer"><span><span class="src">note</span>パートナーインタビュー｜ゼロから共に挑む"仲間"として、デザインで支える｜RASA</span></a></li>
         </ul>
       </div>
     </div>
@@ -360,25 +384,24 @@
   <div class="wrap">
     <p class="en">Contact</p>
     <p class="en-sub">お問い合わせ</p>
-    <div class="cta">
-      <div><h3>事業提携を検討している方へ</h3><p>Sinumyでは、パートナー企業との協業を積極的に進めています。新規事業の立ち上げや共同プロジェクトなど、幅広い形での連携をご提案可能です。まずはお気軽にご相談ください。</p></div>
-      <div><h3>採用情報に関するご案内</h3><p>私たちは、共に挑戦し成長できる仲間を募集しています。スタートアップならではのスピード感と裁量をもって、未来を創るメンバーをお待ちしています。募集職種は<a href="#recruit">採用情報</a>からご確認ください。</p></div>
-      <div><h3>お問い合わせをご希望の方へ</h3><p>サービス内容や取材のご依頼、その他ご質問など、どんなことでもお気軽にお問い合わせください。担当者より順次ご連絡いたします。</p></div>
-    </div>
+    <p class="stop">現在、お問い合わせフォームと採用の応募フォームを停止しています。以下のご相談は、いずれもお電話で承ります。</p>
     <div class="tel-box">
       <div>
         <p class="label">お電話でのお問い合わせ</p>
-        <a class="tel" href="tel:0677771875">06-7777-1875</a>
+        <a class="tel" href="tel:0677771875" aria-label="電話をかける 06-7777-1875"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>06-7777-1875</a>
         <p class="small">お問い合わせフォームと採用の応募フォームは停止中です。</p>
       </div>
       <div>
         <p class="label">お知らせ・社員インタビュー</p>
         <div class="sns">
-          <a class="btn ghost" href="https://note.com/sinumy" target="_blank" rel="noopener">note</a>
-          <a class="btn ghost" href="https://x.com/sinumycorp" target="_blank" rel="noopener">X</a>
-          <a class="btn ghost" href="https://www.facebook.com/sinumycorp" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn ghost" href="https://note.com/sinumy" target="_blank" rel="noopener">note（Sinumy）</a>
         </div>
       </div>
+    </div>
+    <div class="cta">
+      <div><h3>事業提携を検討している方へ</h3><p>Sinumyでは、パートナー企業との協業を積極的に進めています。新規事業の立ち上げや共同プロジェクトなど、幅広い形での連携をご提案可能です。まずはお気軽にご相談ください。</p></div>
+      <div><h3>採用情報に関するご案内</h3><p>私たちは、共に挑戦し成長できる仲間を募集しています。スタートアップならではのスピード感と裁量をもって、未来を創るメンバーをお待ちしています。募集職種は<a href="#recruit">採用情報</a>でご確認ください。</p></div>
+      <div><h3>お問い合わせをご希望の方へ</h3><p>サービス内容や取材のご依頼、その他ご質問など、どんなことでもお気軽にお問い合わせください。</p></div>
     </div>
   </div>
 </section>
