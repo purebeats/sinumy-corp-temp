@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sinumy株式会社</title>
+<script>
+  // 元の WordPress の下層ページの URL を、1 枚もののページの該当欄に送る
+  (function () {
+    var p = location.pathname.toLowerCase();
+    var map = [["/technology", "#technology"], ["/case-study", "#technology"], ["/company", "#company"],
+               ["/recruit", "#recruit"], ["/contact", "#contact"]];
+    var hash = "";
+    for (var i = 0; i < map.length; i++) { if (p.indexOf(map[i][0]) === 0) { hash = map[i][1]; break; } }
+    var to = "/" + hash;
+    document.addEventListener("DOMContentLoaded", function () { document.getElementById("to").href = to; });
+    setTimeout(function () { location.replace(to); }, hash ? 0 : 4000);
+  })();
+</script>
+<style>body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#18346f;text-align:center;line-height:1.9}header{background:#266eb7;padding:14px}header img{height:30px;width:auto;margin:0 auto;display:block}main{padding:72px 20px}a{color:#266eb7;font-weight:700}</style>
+</head>
+<body>
+<header><img src="/assets/img/logo_new2.png" alt="Sinumy"></header>
+<main>
+<p>現在サイトを一時的に簡易表示しています。</p>
+<p>お探しのページは、いまはご覧いただけません。まもなくトップページへ移動します。</p>
+<p><a id="to" href="/">Sinumy株式会社のトップへ</a></p>
+</main>
+</body>
+</html>
